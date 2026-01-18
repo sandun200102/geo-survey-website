@@ -1,0 +1,9 @@
+# Ignore dependencies
+node_modules/
+dist/
+
+# Ignore environment variables
+.env
+
+# Ignore OS files
+.DS_Store
