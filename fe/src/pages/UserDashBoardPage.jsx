@@ -7,7 +7,7 @@ import axios from 'axios';
 import ForgotPassword from '../components/ForgotPassword';
 import useBookingStore from '../store/bookingStore';
 
-export default function UserDashBoard() {
+export default function UserDashboardPage() {
   const { user, setAuthUser } = useAuthStore();
   const [activeTab, setActiveTab] = useState('profile');
   const [message, setMessage] = useState('');
