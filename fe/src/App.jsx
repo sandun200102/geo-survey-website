@@ -4,7 +4,7 @@ import FloatingShape from "./components/FloatingShape";
 import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
 import EmailVerificationPage from "./pages/EmailVerificationPage";
-import UserDashboardPage from "./pages/UserDashboardPage";
+import UserDashboard from "./pages/UserDashboard.jsx"
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import AdminDashBoardPage from "./pages/AdminDashBoardPage";
@@ -155,7 +155,7 @@ function App() {
 					path='/user-dashboard'
 					element={
 						<ProtectedRoute>
-							<UserDashboardPage />
+							<UserDashboard />
 						</ProtectedRoute>
 					}
 				/>
