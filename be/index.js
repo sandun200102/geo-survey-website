@@ -10,8 +10,8 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors({
-    origin: 'https://geo-survey-website-be.vercel.app',
-    credentials: true,
+    origin: '*',
+    credentials: false,
 })); // Enable CORS for the client URL
 
 app.use(express.json());// Middleware to parse JSON request body
