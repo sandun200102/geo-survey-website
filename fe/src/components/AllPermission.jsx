@@ -31,11 +31,12 @@ const AllPermissions = () => {
   const handleChangePermission = async (permissionDoc, newStatus) => {
     try {
       // Perform the API updates
+      console.log("Updating permission:", permissionDoc._id, "to status:", newStatus);
       await permissionStore.updatePermissionProj(permissionDoc._id, {
         permissionStatus: newStatus,
       });
       
-      await updatePermission(permissionDoc.userId, newStatus);
+      // await updatePermission(permissionDoc.userId, newStatus);
 
       // Refresh the data from the server to ensure accuracy
       await fetchPermissionData();
