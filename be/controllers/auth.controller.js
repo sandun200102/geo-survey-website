@@ -7,6 +7,7 @@ import { sendWelcomeEmailGoogle } from '../mailtrap/sendWelcomeEmail.js';
 import { sendPasswordResetEmailGoogle } from '../mailtrap/forgetPasswordEmail.js';
 import { resetPasswordSuccessEmailGoogle } from '../mailtrap/resetPasswordSuccess.js';
 import { sendContactEmailGoogle } from '../mailtrap/sendContactEmail.js';
+import { waitUntil } from '@vercel/functions';
 // import { sendBookingEmailGoogle } from '../mailtrap/sendBookingEmail.js';
 // import { sendPermissionEmailGoogle } from '../mailtrap/sendPermissionEmail.js';
 // import { sendPermissionEmailGoogleToUser } from '../mailtrap/sendPermissionEmailToUSer.js';
@@ -194,22 +195,27 @@ export const forgotPassword = async (req, res) => {
             return res.status(400).json({ success: false, message: 'User not found' });
         }
 
+        // 1. Prepare Reset Token
         const resetToken = crypto.randomBytes(20).toString('hex');
         user.resetPasswordToken = resetToken;
         user.resetPasswordExpiresAt = Date.now() + 1 * 60 * 60 * 1000; 
         
+        // 2. Save to Database (Must await this)
         await user.save(); 
-        const firstName =  'gadola';
 
-        sendPasswordResetEmailGoogle(
-            email, 
-            firstName, 
-            resetToken, 
-            process.env.CLIENT_URL
-        ).catch(err => console.error("Email background send failed:", err));
+        // 3. Background Email Task
+        // waitUntil tells Vercel: "Respond to the user now, but keep the server 
+        // running until this fetch to Google finishes."
+        waitUntil(
+            sendPasswordResetEmailGoogle(
+                user.email, 
+                user.firstName, 
+                resetToken, 
+                process.env.CLIENT_URL
+            ).catch(err => console.error("Background Email Error:", err))
+        );
 
-        // 3. Immediately send the success response
-        // This prevents Vercel from timing out and giving a 500 error
+        // 4. Instant Response
         return res.status(200).json({ 
             success: true,
             message: 'Reset password email sent successfully. Please check your inbox.', 
@@ -217,10 +223,7 @@ export const forgotPassword = async (req, res) => {
 
     } catch (error) {
         console.error('Controller Error:', error);
-        return res.status(500).json({ 
-            success: false,
-            message: 'Internal server error' 
-        });
+        return res.status(500).json({ success: false, message: 'Internal server error' });
     }
 }
 
