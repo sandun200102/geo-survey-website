@@ -186,49 +186,33 @@ export const verifyEmail = async (req, res) => {
     }
 }
 
-
 export const forgotPassword = async (req, res) => {
     const { email } = req.body;
     try {
-        // 1. Check if the user exists
         const user = await User.findOne({ email });
-        if (!user) {
-            return res.status(400).json({ message: 'User not found' });
-        }
+        if (!user) return res.status(404).json({ message: 'User not found' });
 
-        // 2. Generate a reset password token
         const resetToken = crypto.randomBytes(20).toString('hex');
         user.resetPasswordToken = resetToken;
-        user.resetPasswordExpiresAt = Date.now() + 1 * 60 * 60 * 1000; // 1 hour
-        
-        // IMPORTANT: Await the save so the token is in the DB 
-        // before the user clicks the link in the email.
+        user.resetPasswordExpiresAt = Date.now() + 3600000; // 1 hour
         await user.save();
 
-        // 3. Send the reset password email
-        // We do NOT 'await' this so the user gets a response immediately.
-        // Vercel will process the fetch in the background.
-        sendPasswordResetEmailGoogle(
+        // Trigger the email WITHOUT 'await' for instant API response
+        sendPasswordResetEmailResend(
             user.email, 
             user.firstName, 
             resetToken, 
             process.env.CLIENT_URL
         );
 
-        // 4. Send immediate success response
         return res.status(200).json({ 
-            success: true,
-            message: 'Reset password email sent successfully. Please check your inbox.', 
+            success: true, 
+            message: 'Reset email sent! Check your inbox.' 
         });
-
     } catch (error) {
-        console.error('Error sending reset password email:', error);
-        return res.status(500).json({ 
-            success: false,
-            message: 'Internal server error' 
-        });
+        return res.status(500).json({ success: false, message: 'Server error' });
     }
-}
+};
 
 export const login = async (req, res) => {
     const {email,password} = req.body;
