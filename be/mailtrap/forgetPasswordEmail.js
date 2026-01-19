@@ -12,4 +12,3 @@ export const sendPasswordResetEmailGoogle = async (email, username, token, clien
     });
 };
 
-sendPasswordResetEmailGoogle("sandunms2001@gmail.com", "sandun", "234657658", "eefsfsgd");
