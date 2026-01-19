@@ -655,7 +655,7 @@ export default function EquipManagement() {
                 </button>
                 <button
                   onClick={resetForm}
-                  className="px-6 py-3 bg-red-400 hover:bg-white/20 text-black rounded-lg transition-all duration-300 border border-white/20"
+                  className="px-6 py-3 bg-green-400 hover:bg-white/20 text-black rounded-lg transition-all duration-300 border border-white/20"
                 >
                   Cancel
                 </button>
