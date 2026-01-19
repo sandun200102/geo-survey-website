@@ -183,8 +183,8 @@ export const getBookingsByUserId = async (req, res) => {
 		const { id } = req.params;
 		const { permission } = req.body;
 
-		if (!['null','accept','pending'].includes(permission)) {
-			return res.status(400).json({ success: false, message: "Invalid status. Must be 'null' or 'accept' or 'pending'" });
+		if (!['null','accept','pending','reject'].includes(permission)) {
+			return res.status(400).json({ success: false, message: "Invalid status. Must be 'null' or 'accept' or 'pending' or 'reject'" });
 		}
         
 		const updatedUser = await User.findByIdAndUpdate(
