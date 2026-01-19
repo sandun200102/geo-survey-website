@@ -190,29 +190,34 @@ export const forgotPassword = async (req, res) => {
     const { email } = req.body;
     try {
         const user = await User.findOne({ email });
-        if (!user) return res.status(404).json({ message: 'User not found' });
+        if (!user) {
+            return res.status(400).json({ success: false, message: 'User not found' });
+        }
 
         const resetToken = crypto.randomBytes(20).toString('hex');
         user.resetPasswordToken = resetToken;
-        user.resetPasswordExpiresAt = Date.now() + 3600000; // 1 hour
-        await user.save();
+        user.resetPasswordExpiresAt = Date.now() + 1 * 60 * 60 * 1000; 
+        
+        await user.save(); // Stay waiting for this (Database is fast)
 
-        // Trigger the email WITHOUT 'await' for instant API response
-        sendPasswordResetEmailResend(
+        sendPasswordResetEmailGoogle(
             user.email, 
             user.firstName, 
             resetToken, 
             process.env.CLIENT_URL
-        );
+        ).catch(err => console.error("Email Background Error:", err));
 
+        // Send response immediately so Vercel doesn't timeout
         return res.status(200).json({ 
-            success: true, 
-            message: 'Reset email sent! Check your inbox.' 
+            success: true,
+            message: 'Reset password email sent successfully.' 
         });
+
     } catch (error) {
-        return res.status(500).json({ success: false, message: 'Server error' });
+        console.error('Forgot Password Error:', error);
+        return res.status(500).json({ success: false, message: 'Internal server error' });
     }
-};
+}
 
 export const login = async (req, res) => {
     const {email,password} = req.body;
