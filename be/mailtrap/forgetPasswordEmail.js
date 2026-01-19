@@ -1,15 +1,19 @@
-export const sendPasswordResetEmailGoogle = (email, username ,token, client_URL) => {
-    const scriptURL = "https://script.google.com/macros/s/AKfycbytzTkXq1dXdo2OzlX6010hK21p7bYm4WaoQoZ23Mb3fEp_nMz9hXuwZXGb6VCC2L9d/exec"; // Replace with your actual script URL
+export const sendPasswordResetEmailGoogle = async (email, username, token, client_URL) => {
+    const scriptURL = "https://script.google.com/macros/s/AKfycbwGYj3oylxqt40_0yRp5ochs-LUmAE30Cl8hQreR0RwHykoyIRvxJHvFETe-sqBq2DSKA/exec";
 
-    fetch(scriptURL, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, username , token, client_URL}),
-    })
-        .then((res) => res.text())
-        .then((msg) => console.log("Server response:", msg))
-        .catch((err) => console.error("Error sending email:", err));
-}
-    
+    try {
+        const response = await fetch(scriptURL, {
+            method: "POST",
+            redirect: "follow", // Essential for Google Apps Script to work with Node.js
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8", 
+            },
+            body: JSON.stringify({ email, username, token, client_URL }),
+        });
+
+        const result = await response.text();
+        console.log("Password Reset Email Response:", result);
+    } catch (err) {
+        console.error("Failed to send reset email:", err.message);
+    }
+};
