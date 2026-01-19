@@ -68,9 +68,17 @@ export default function GeologicalSurveyHomePage() {
               <FaWhatsapp className="mr-2 w-6 h-6" />
               <span>Connect With whatsapp</span>
             </a>
-            <p className="mt-4 text-sm text-blue-900/70 italic font-medium">
-    Need a custom quote? Our survey experts are online now.
+           <div className="mt-6 flex">
+  <p className="px-6 py-3 rounded-2xl bg-white/30 backdrop-blur-md border border-white/20 text-sm text-blue-900/80 italic font-medium shadow-sm">
+    <span className="flex items-center gap-2">
+      <span className="relative flex h-2 w-2">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+        <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+      </span>
+      Need a custom quote? Our survey experts are online now.
+    </span>
   </p>
+</div>
           </div>
         </div>
 
@@ -91,7 +99,7 @@ export default function GeologicalSurveyHomePage() {
         </div>
       </section>
 
-      {/* Quick Actions Section */}
+      {/* Quick Actions Section
       <section className="py-16 px-4 bg-slate-800">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
@@ -106,10 +114,10 @@ export default function GeologicalSurveyHomePage() {
             <ActionCard Icon={Users} title="Manage Team" desc="Coordinate field teams and assign tasks" color="cyan" />
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-5 px-4 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-5xl font-bold text-blue-950 mb-6">
             Ready to Modernize Your Surveys?
