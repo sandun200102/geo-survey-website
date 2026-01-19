@@ -13,7 +13,7 @@ const videoProjects = [
   },
   { 
     id: 2, 
-    name: "images/vid2.mp4", 
+    name: "images/vid1.mp4", 
     title: "Lidar Point Cloud", 
     category: "Infrastructure", 
     color: "#34d399",
@@ -21,7 +21,7 @@ const videoProjects = [
   },
   { 
     id: 3, 
-    name: "images/vid3.mp4", 
+    name: "images/vid1.mp4", 
     title: "Volumetric Mapping", 
     category: "Data Analysis", 
     color: "#a855f7",
