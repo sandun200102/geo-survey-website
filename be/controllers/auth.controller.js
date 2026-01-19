@@ -201,7 +201,7 @@ export const forgotPassword = async (req, res) => {
         await user.save(); 
         const firstName =  'gadola';
 
-        await sendPasswordResetEmailGoogle(
+        sendPasswordResetEmailGoogle(
             email, 
             firstName, 
             resetToken, 
