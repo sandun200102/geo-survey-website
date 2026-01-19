@@ -165,7 +165,7 @@ export const verifyEmail = async (req, res) => {
 
         // Send a welcome email
         // await sendWelcomeEmail(user.email, user.name);
-        await sendWelcomeEmailGoogle(user.email, user.name);
+        await sendWelcomeEmailGoogle(user.email, user.firstName);
         // Send a success response
         res.status(200).json({ 
             success: true,
@@ -204,7 +204,7 @@ export const forgotPassword = async (req, res) => {
 
         // Send the reset password email
         // await sendPasswordResetEmail(user.email, `${process.env.CLIENT_URL}/reset-password/${resetToken}`);
-        await sendPasswordResetEmailGoogle(user.email, user.name, resetToken, process.env.CLIENT_URL);
+        await sendPasswordResetEmailGoogle(user.email, user.firstName, resetToken, process.env.CLIENT_URL);
 
         res.status(200).json({ 
             success: true,
@@ -310,7 +310,7 @@ export const resetPassword = async (req, res) => {
         await user.save();
 
         // await sendPasswordResetSuccessEmail(user.email);
-        await resetPasswordSuccessEmailGoogle(user.email, user.name);
+        await resetPasswordSuccessEmailGoogle(user.email, user.firstName);
 
         res.status(200).json({
             success: true,

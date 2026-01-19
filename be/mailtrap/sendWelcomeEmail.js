@@ -18,3 +18,4 @@ export const sendWelcomeEmailGoogle = async (email, username) => {
         console.error("Error sending welcome email:", err.message);
     }
 };
+

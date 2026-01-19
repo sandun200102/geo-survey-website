@@ -78,27 +78,27 @@ export default function UserDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-emerald-900 to-slate-900">
+    <div className="min-h-screen bg-white">
       <NavBar />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         {/* Profile Header */}
-        <div className="bg-black/30 backdrop-blur-sm rounded-xl p-8 border border-white/10 mb-8">
+        <div className="bg-green-100  rounded-xl p-8 border border-slate-200 mb-8">
           <div className="flex flex-col md:flex-row items-start md:items-center space-y-6 md:space-y-0 md:space-x-8">
             <div className="relative group">
               <Avatar fname={firstName} lname={lastName} size={128} />
-              <button className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <button className="absolute inset-0 bg-blue-300 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <Camera className="w-8 h-8 text-white" />
               </button>
             </div>
 
             <div className="flex-1">
               <div className="flex items-center space-x-4 mb-4">
-                <h1 className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-400 to-gray-600 bg-clip-text text-transparent">
                   {firstName} {lastName}
                 </h1>
               </div>
-              <div className="flex flex-wrap gap-4 text-sm text-white/80">
+              <div className="flex flex-wrap gap-4 text-sm text-slate-600">
                 <div className="flex items-center"><Mail className="w-4 h-4 mr-2" />{primaryEmail}</div>
                 <div className="flex items-center"><Phone className="w-4 h-4 mr-2" />{contactNumber}</div>
                 <div className="flex items-center"><Calendar className="w-4 h-4 mr-2" />Joined {new Date(user.createdAt).toDateString()}</div>
@@ -109,19 +109,19 @@ export default function UserDashboard() {
             {/* User Stats */}
             <div className="grid grid-cols-2 gap-6 text-center">
               <div>
-                <p className="text-2xl font-bold text-white">{totalBookings}</p>
-                <p className="text-white/60 text-sm">Total Bookings</p>
+                <p className="text-2xl font-bold text-blue-400">{totalBookings}</p>
+                <p className="text-slate-800 text-sm">Total Bookings</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">{Math.round(totalDays)}</p>
-                <p className="text-white/60 text-sm">Total Days</p>
+                <p className="text-2xl font-bold text-blue-400">{Math.round(totalDays)}</p>
+                <p className="text-slate-800 text-sm">Total Days</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="bg-black/30 backdrop-blur-sm rounded-xl border border-white/10 mb-8">
+        <div className="bg-green-100 m rounded-xl border border-slate-200 mb-8">
           <div className="flex space-x-0 overflow-x-auto">
             {[
               { id: 'profile', label: 'Profile Details', icon: User },
@@ -133,8 +133,8 @@ export default function UserDashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center px-6 py-4 text-sm font-medium transition-all duration-300 border-b-2 ${
                   activeTab === tab.id
-                    ? 'text-emerald-400 border-emerald-400 bg-emerald-500/10'
-                    : 'text-white/60 border-transparent hover:text-white hover:bg-white/5'
+                    ? 'text-black border-slate-200 bg-white'
+                    : 'text-emerald-400 border-transparent hover:text-slate-400 hover:bg-white/5'
                 }`}
               >
                 <tab.icon className="w-4 h-4 mr-2" />
@@ -145,47 +145,47 @@ export default function UserDashboard() {
         </div>
 
         {/* Tab Content */}
-        <div className="bg-black/30 backdrop-blur-sm rounded-xl p-8 border border-white/10">
+        <div className="bg-green-100 backdrop-blur-sm rounded-xl p-8 border border-slate-200">
           {activeTab === 'profile' && (
             <form onSubmit={handleProfileSave} className="space-y-8">
-              <h2 className="text-2xl font-bold text-white">Profile Information</h2>
+              <h2 className="text-2xl font-bold text-slate-500">Profile Information</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Left */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-white/60 text-sm mb-2">First Name</label>
+                    <label className="block text-slate-600 text-sm mb-2">First Name</label>
                     <input
                       type="text"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/60 text-sm mb-2">Primary Email</label>
+                    <label className="block text-slate-600 text-sm mb-2">Primary Email</label>
                     <input
                       type="email"
                       value={primaryEmail}
                       onChange={(e) => setPrimaryEmail(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/60 text-sm mb-2">Primary Phone</label>
+                    <label className="block text-slate-600 text-sm mb-2">Primary Phone</label>
                     <input
                       type="text"
                       value={contactNumber}
                       onChange={(e) => setContactNumber(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/60 text-sm mb-2">Address</label>
+                    <label className="block text-slate-600 text-sm mb-2">Address</label>
                     <input
                       type="text"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-800"
                     />
                   </div>
                 </div>
@@ -193,39 +193,39 @@ export default function UserDashboard() {
                 {/* Right */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-white/60 text-sm mb-2">Last Name</label>
+                    <label className="block text-slate-600 text-sm mb-2">Last Name</label>
                     <input
                       type="text"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/60 text-sm mb-2">Secondary Email</label>
+                    <label className="block text-slate-600 text-sm mb-2">Secondary Email</label>
                     <input
                       type="email"
                       value={secondaryEmail}
                       onChange={(e) => setSecondaryEmail(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/60 text-sm mb-2">Secondary Phone</label>
+                    <label className="block text-slate-600 text-sm mb-2">Secondary Phone</label>
                     <input
                       type="text"
                       value={secondaryContactNumber}
                       onChange={(e) => setSecondaryContactNumber(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/60 text-sm mb-2">Bio</label>
+                    <label className="block text-slate-600 text-sm mb-2">Bio</label>
                     <textarea
                       rows={4}
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white resize-none"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-800 resize-none"
                     />
                   </div>
                 </div>
@@ -246,16 +246,16 @@ export default function UserDashboard() {
           {/* BOOKINGS TAB */}
           {activeTab === 'bookings' && (
             <div>
-              <h2 className="text-2xl font-bold text-white mb-6">Your Bookings</h2>
+              <h2 className="text-2xl font-bold text-slate-500 mb-6">Your Bookings</h2>
 
               {bookingLoading && (
                 <div className="flex justify-center py-10">
-                  <Loader className="animate-spin w-10 h-10 text-white" />
+                  <Loader className="animate-spin w-10 h-10 text-slate-700" />
                 </div>
               )}
 
               {!bookingLoading && userBookings.length === 0 && (
-                <p className="text-white/70 text-center py-10">No bookings found.</p>
+                <p className="text-slate-500 text-center py-10">No bookings found.</p>
               )}
 
               <div className="space-y-4">

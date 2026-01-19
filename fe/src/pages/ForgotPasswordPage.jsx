@@ -59,9 +59,9 @@ const ForgotPasswordPage = () => {
 							transition={{ type: "spring", stiffness: 500, damping: 30 }}
 							className='w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4'
 						>
-							<Mail className='h-8 w-8 text-white' />
+							<Mail className='h-8 w-8 text-black' />
 						</motion.div>
-						<p className='text-gray-900 mb-6'>
+						<p className='text-black mb-6'>
 							If an account exists for {email}, you will receive a password reset link shortly.
 						</p>
 					</div>
