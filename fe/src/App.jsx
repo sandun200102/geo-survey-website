@@ -34,44 +34,19 @@ import axios from "axios";
 // In your axios config or main file
 axios.defaults.withCredentials = true;
 // protect routes that require authentication
-const ProtectedRoute = ({ children }) => {
-	const { isAuthenticated, user, isCheckingAuth, logout } = useAuthStore();
-	const location = useLocation(); // Get the current path
+const ProtectedRoute = ({ children, requiredRole }) => {
+    const { isAuthenticated, user, isCheckingAuth } = useAuthStore();
 
-	if (isCheckingAuth) {
-		return <LoadingSpinner />;
-	}
-	if (user?.lastLogin) {
-    const diff = useTimeAgo(user.lastLogin);
+    if (isCheckingAuth) return <LoadingSpinner />;
+    if (!isAuthenticated) return <Navigate to='/login' replace />;
+    if (!user.isVerified) return <Navigate to='/verify-email' replace />;
 
-    // Example: if logged in more than 40 minutes ago → force re-login
-    if (diff.minutes > 40) {
-      console.log("Authentication expired, redirecting to login...");
-	//   toast.success("Authentication expired !");
-	  logout()
-	  
-      
-    }
-  }
-
-  	// 2. Specific check for /projects path
-    const isAccessingProjects = location.pathname === "/projects";
-
-    // If trying to access projects while not authenticated or not verified
-    if (isAccessingProjects && (!isAuthenticated || !user?.isVerified)) {
+    // Check if a specific role is required for this route
+    if (requiredRole && user.role !== requiredRole) {
         return <Navigate to='/error' replace />;
     }
 
-	if (!isAuthenticated) {
-		return <Navigate to='/home' replace />;
-	}
-
-	if (!user.isVerified) {
-		return <Navigate to='/verify-email' replace />;
-	}
-	
-
-	return children;
+    return children;
 };
 
 // redirect authenticated users to the home page
@@ -144,14 +119,14 @@ function App() {
 					}
 				/>
 
-				<Route
-					path='/super-admin-panel'
-					element={
-						<ProtectedRoute>
-							<SuperAdminPanel />
-						</ProtectedRoute>
-					}
-				/>
+				<Route 
+    path='/super-admin-panel' 
+    element={
+        <ProtectedRoute requiredRole="super-admin">
+            <SuperAdminPanel />
+        </ProtectedRoute>
+    } 
+/>
 
 				<Route
 					path='/user-dashboard'
