@@ -15,40 +15,81 @@ import { OAuth2Client } from 'google-auth-library';
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
+// export const googleLogin = async (req, res) => {
+//   const { token } = req.body;
+
+//   try {
+//     const ticket = await client.verifyIdToken({
+//       idToken: token,
+//       audience: process.env.GOOGLE_CLIENT_ID,
+//     });
+
+//     const payload = ticket.getPayload();
+
+//     let user = await User.findOne({ email: payload.email });
+//     const splitName = payload.name.split(' '); // Split full name into first and last
+
+//     if (!user) {
+//       user = new User({
+//         googleId: payload.sub,
+//         firstName: splitName[0],
+//         lastName: splitName[1],
+//         email: payload.email,
+//         password: crypto.randomBytes(16).toString('hex'), // Generate a random password
+//         isAdmin: false,
+//         isVerified: true, // Google users are considered verified
+//         role: 'user',
+//       });
+//       await user.save();
+//       await sendWelcomeEmailGoogle(user.email, user.firstName);
+      
+//     }
+
+//     res.json({ message: 'User authenticated', user });
+//   } catch (error) {
+//     console.error('Google login error:', error);
+//     res.status(401).json({ error: 'Invalid token' });
+//   }
+// };
+
 export const googleLogin = async (req, res) => {
   const { token } = req.body;
-
   try {
     const ticket = await client.verifyIdToken({
       idToken: token,
       audience: process.env.GOOGLE_CLIENT_ID,
     });
-
     const payload = ticket.getPayload();
 
     let user = await User.findOne({ email: payload.email });
-    const splitName = payload.name.split(' '); // Split full name into first and last
+    const splitName = payload.name.split(' ');
 
     if (!user) {
       user = new User({
         googleId: payload.sub,
         firstName: splitName[0],
-        lastName: splitName[1],
+        lastName: splitName[1] || "",
         email: payload.email,
-        password: crypto.randomBytes(16).toString('hex'), // Generate a random password
+        password: crypto.randomBytes(16).toString('hex'),
         isAdmin: false,
-        isVerified: true, // Google users are considered verified
+        isVerified: true,
         role: 'user',
       });
       await user.save();
       await sendWelcomeEmailGoogle(user.email, user.firstName);
-      
     }
 
-    res.json({ message: 'User authenticated', user });
+    // FIX: Set the cookie so checkAuth works after Google Login
+    generateTokenAndSetCookie(res, user._id);
+
+    res.status(200).json({ 
+        success: true, 
+        message: 'User authenticated', 
+        user: { ...user._doc, password: undefined } 
+    });
   } catch (error) {
     console.error('Google login error:', error);
-    res.status(401).json({ error: 'Invalid token' });
+    res.status(401).json({ success: false, error: 'Invalid token' });
   }
 };
 
@@ -226,13 +267,25 @@ export const login = async (req, res) => {
 
 }
 
+// export const logout = async (req, res) => {
+//     res.clearCookie('token');
+//     res.status(200).json({ 
+//         success: true,
+//         message: 'Logged out successfully' 
+//     });
+// }
 export const logout = async (req, res) => {
-    res.clearCookie('token');
+    // FIX: Must pass sameSite and secure to clear the cookie on Vercel
+    res.clearCookie('token', {
+        httpOnly: true,
+        secure: true,
+        sameSite: 'none',
+    });
     res.status(200).json({ 
         success: true,
         message: 'Logged out successfully' 
     });
-}
+};
 
 export const resetPassword = async (req, res) => {
     const { token } = req.params;
@@ -273,18 +326,30 @@ export const resetPassword = async (req, res) => {
     }
 }
 
-export const checkAuth = async (req, res) => {
-	try {
-		const user = await User.findById(req.userId).select("-password");
-		if (!user) {
-			return res.status(400).json({ success: false, message: "User not found" });
-		}
+// export const checkAuth = async (req, res) => {
+// 	try {
+// 		const user = await User.findById(req.userId).select("-password");
+// 		if (!user) {
+// 			return res.status(400).json({ success: false, message: "User not found" });
+// 		}
 
-		res.status(200).json({ success: true, user });
-	} catch (error) {
-		console.log("Error in checkAuth ", error);
-		res.status(400).json({ success: false, message: error.message });
-	}
+// 		res.status(200).json({ success: true, user });
+// 	} catch (error) {
+// 		console.log("Error in checkAuth ", error);
+// 		res.status(400).json({ success: false, message: error.message });
+// 	}
+// };
+
+export const checkAuth = async (req, res) => {
+    try {
+        const user = await User.findById(req.userId).select("-password");
+        if (!user) {
+            return res.status(400).json({ success: false, message: "User not found" });
+        }
+        res.status(200).json({ success: true, user });
+    } catch (error) {
+        res.status(400).json({ success: false, message: error.message });
+    }
 };
 
 export const updateUser = async (req, res) => {
