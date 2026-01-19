@@ -97,7 +97,7 @@ const UserNav = () => {
 
                         {/* Dropdown Menu */}
                         {openMenu && (
-                            <div className="absolute right-0 mt-2 w-40 bg-gray-800 text-white rounded-lg shadow-lg border border-gray-700 py-2 animate-fadeIn">
+                            <div className="absolute right-0 mt-2 w-40 bg-white text-gray-800 rounded-lg shadow-lg border border-gray-700 py-2 animate-fadeIn">
 
                                 <button 
                                     onClick={logout}
