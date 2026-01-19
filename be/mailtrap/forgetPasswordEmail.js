@@ -18,4 +18,3 @@ export const sendPasswordResetEmailGoogle = async (email, username, token, clien
     }
 };
 
-sendPasswordResetEmailGoogle('s20444@sci.pdn.ac.lk', 'Test User', 'reset-token', 'https://example.com/reset-password');
