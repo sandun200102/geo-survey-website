@@ -4,17 +4,15 @@ import React, { useEffect, useState } from 'react';
 import equipmentStore from '../store/equipStore.jsx';
 import GetOneImage from '../components/GetOneImage.jsx';
 import { useAuthStore } from '../store/authStore.jsx';
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast"; // Added Toaster import
 import useBookingStore from '../store/bookingStore';
 
-
 function Equipments() {
-    const { createBooking } = useBookingStore();
-    
+  const { createBooking } = useBookingStore();
   const [equipment, setEquipment] = useState([]);
   const [selectedEquipment, setSelectedEquipment] = useState(null);
   const [modalType, setModalType] = useState(null); // 'details' or 'hire'
-  const { user, isAuthenticated, sendBookingEmail, updateUserBookingStatus} = useAuthStore();
+  const { user, isAuthenticated, sendBookingEmail, updateUserBookingStatus } = useAuthStore();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -31,25 +29,20 @@ function Equipments() {
     });
   }, []);
 
-  // Handler for View More button
   const handleViewMore = (item) => {
     setSelectedEquipment(item);
     setModalType('details');
   };
 
-  // Handler for Hire button
   const handleHire = (item) => {
     if (!isAuthenticated) {
       toast.error("You must be logged in to hire equipment");
-      
       return;
     }
     setSelectedEquipment(item);
     setModalType('hire');
   };
 
-
-  // Close modal
   const closeModal = () => {
     setSelectedEquipment(null);
     setModalType(null);
@@ -63,53 +56,54 @@ function Equipments() {
     });
   };
 
-  // Handle form submit
- const handleSubmit = async (e) => {
-  e.preventDefault();
-  
-  console.log("HANDLE SUBMIT TRIGGERED");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const newBooking = {
+        equipmentname: selectedEquipment.name,
+        equipmentId: selectedEquipment._id,
+        userId: user._id,
+        userName: formData.name,
+        userEmail: formData.email,
+        phone: formData.phone,
+        startDate: formData.startDate,
+        endDate: formData.endDate,
+        amount: selectedEquipment.value
+      };
 
-  const newBooking = {
-    equipmentname: selectedEquipment.name,
-    equipmentId: selectedEquipment._id,
-    userId: user._id,
-    userName: formData.name,
-    userEmail: formData.email,
-    phone: formData.phone,
-    startDate: formData.startDate,
-    endDate: formData.endDate,
-    amount: selectedEquipment.value
+      await createBooking(newBooking);
+      await updateUserBookingStatus(user._id, true);
+      await equipmentStore.updateEquipment(selectedEquipment._id, { status: 'pending' });
+
+      await sendBookingEmail(
+        formData.name,
+        formData.email,
+        formData.phone,
+        formData.startDate,
+        formData.endDate,
+        formData.notes,
+        selectedEquipment._id,
+        selectedEquipment.name
+      );
+
+      toast.success("Booking request submitted successfully!");
+      closeModal();
+    } catch (err) {
+      console.error("Error during submit:", err);
+      toast.error("Failed to process request");
+    }
   };
 
-  try {
-    await createBooking(newBooking);
-
-    await updateUserBookingStatus(user._id, true);
-    await equipmentStore.updateEquipment(selectedEquipment._id, { status: 'pending' });
-
-    await sendBookingEmail(
-      formData.name,
-      formData.email,
-      formData.phone,
-      formData.startDate,
-      formData.endDate,
-      formData.notes,
-      selectedEquipment._id,
-      selectedEquipment.name
-    );
-
-    console.log("Booking created and email sent");
-    closeModal();
-  } catch (err) {
-    console.log("Error during submit:", err);
-    toast.error("Failed to process request");
-  }
-};
-
-
   return (
-    <div className="min-h-screen bg-white ">
+    <div className="min-h-screen bg-white">
+      {/* 1. Global Toaster configuration for 20px top position */}
+      <Toaster 
+        containerStyle={{ top: 20 }} 
+        toastOptions={{ duration: 4000 }}
+      />
+      
       <NavBar />
+      
       <div className="grid grid-cols-1 md:grid-cols-1 gap-6 p-4">
         {equipment.map((item) => (
           <PostCard
@@ -125,134 +119,147 @@ function Equipments() {
 
       {/* Modal Overlay */}
       {selectedEquipment && (
-        <div className="fixed inset-0 bg-transparent backdrop-blur-lg bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-green-50 rounded-2xl max-w-2xl w-full max-h-[100vh] overflow-y-auto shadow-2xl transform animate-in fade-in duration-300">
+        <div className="fixed inset-0 bg-black/20 backdrop-blur-md flex items-center justify-center z-50 p-4 top-16 ">
+          <div className="bg-green-50 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl transform animate-in fade-in zoom-in duration-200">
+            
             {/* Close Button */}
-            <div className="flex justify-end p-4 pb-0">
+            <div className="flex justify-end p-4">
               <button
                 onClick={closeModal}
-                className="text-gray-500 hover:text-gray-700 text-2xl font-bold bg-red-300 px-1 rounded-lg"
+                className="text-white hover:bg-red-500 transition-colors text-xl font-bold bg-red-400 h-8 w-8 rounded-full flex items-center justify-center"
               >
                 ×
               </button>
             </div>
 
-            {/* Modal Content */}
-            <div className="p-10 pt-8 ">
+            <div className="p-8 pt-0">
+              {/* 2. SIDE-BY-SIDE DETAILS LAYOUT */}
               {modalType === 'details' && (
-                <div>
-                  <h2 className="text-3xl font-bold text-gray-800 mb-4">
-                    {selectedEquipment.name}
-                  </h2>
-                  <div className="mb-6 flex justify-center">
+                <div className="flex flex-col md:flex-row gap-10">
+                  {/* Left Side: Image */}
+                  <div className="w-full md:w-1/2 flex items-center justify-center bg-white rounded-2xl p-6 shadow-inner border border-green-100">
                     <GetOneImage imageKey={selectedEquipment.imageKey} />
                   </div>
-                  <div className="space-y-4">
+
+                  {/* Right Side: Content */}
+                  <div className="w-full md:w-1/2 space-y-6">
                     <div>
-                      <h3 className="text-lg font-semibold text-black mb-2">Description</h3>
-                      <p className="text-gray-600 leading-relaxed">{selectedEquipment.description}</p>
+                      <h2 className="text-4xl font-extrabold text-gray-900 mb-2">
+                        {selectedEquipment.name}
+                      </h2>
+                      {selectedEquipment.price && (
+                        <p className="text-3xl font-bold text-green-600">${selectedEquipment.price} <span className="text-sm text-gray-500 font-normal">/ day</span></p>
+                      )}
                     </div>
-                    {selectedEquipment.specifications && (
+
+                    <div className="space-y-4">
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-700 mb-2">Specifications</h3>
-                        <p className="text-gray-600">{selectedEquipment.specifications}</p>
+                        <h3 className="text-sm uppercase tracking-widest font-bold text-gray-400">Description</h3>
+                        <p className="text-gray-700 leading-relaxed mt-1">{selectedEquipment.description}</p>
                       </div>
-                    )}
-                    {selectedEquipment.price && (
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-700 mb-2">Price</h3>
-                        <p className="text-2xl font-bold text-green-600">${selectedEquipment.price}</p>
-                      </div>
-                    )}
+
+                      {selectedEquipment.specifications && (
+                        <div>
+                          <h3 className="text-sm uppercase tracking-widest font-bold text-gray-400">Specifications</h3>
+                          <p className="text-gray-600 bg-white/50 p-3 rounded-lg border border-green-100 mt-1">
+                            {selectedEquipment.specifications}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    <button 
+                      onClick={() => handleHire(selectedEquipment)}
+                      className="w-full py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-all shadow-lg shadow-green-200"
+                    >
+                      Request Now
+                    </button>
                   </div>
                 </div>
               )}
-   {/* equipment hire */}
+
+              {/* Hire Form Layout (Vertical is usually better for forms) */}
               {modalType === 'hire' && (
-                <div className="">
-                  <h2 className="text-3xl font-bold text-gray-800 mb-4">
+                <div className="max-w-xl mx-auto">
+                  <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
                     Hire {selectedEquipment.name}
                   </h2>
-                  <div className="mb-6 items-center justify-center flex">
-                    <GetOneImage imageKey={selectedEquipment.imageKey} />
-                  </div>
                   <form className="space-y-4" onSubmit={handleSubmit}>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
-                      <input
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-white px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Enter your name"
-                        required
-                      />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-1">Your Name</label>
+                        <input
+                          type="text"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          className="w-full bg-white px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-1">Phone Number</label>
+                        <input
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          className="w-full bg-white px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"
+                          required
+                        />
+                      </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Email</label>
                       <input
                         type="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-3 bg-white py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Enter your email"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                      <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-3 bg-white py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Enter your phone number"
+                        className="w-full bg-white px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"
                         required
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-1">Start Date</label>
                         <input
                           type="date"
                           value={formData.startDate}
                           onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                          className="w-full bg-white px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full bg-white px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"
                           required
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">End Date</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-1">End Date</label>
                         <input
                           type="date"
                           value={formData.endDate}
                           onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                          className="w-full px-3 bg-white py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full bg-white px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"
                           required
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Additional Notes</label>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Additional Notes</label>
                       <textarea
                         rows="3"
                         value={formData.notes}
                         onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                        className="w-full px-3 bg-white py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Any special requirements or notes..."
+                        className="w-full bg-white px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"
+                        placeholder="Any special requirements..."
                       ></textarea>
                     </div>
                     <div className="flex justify-end space-x-3 pt-4">
                       <button
                         type="button"
                         onClick={closeModal}
-                        className="px-6 py-2 border bg-red-400 border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                        className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2 bg-green-400 text-white rounded-lg hover:bg-green-600 transition-colors"
+                        className="px-8 py-2 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition-all shadow-md"
                       >
                         Submit Request
                       </button>

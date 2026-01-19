@@ -43,66 +43,60 @@ export default function ProfessionalStepSlider() {
   const current = videoProjects[index];
 
   return (
-    <div className="w-full bg-transparent py-4 md:py-12 flex flex-col items-center overflow-hidden">
+    <div className="w-full bg-transparent py-2 md:py-6 flex flex-col items-center overflow-hidden">
       
-      {/* 1. TOP HEADER SECTION */}
-      <div className="w-full max-w-7xl px-4 md:px-8 mb-6 md:mb-12 flex justify-between items-end">
+      {/* 1. TOP HEADER SECTION (Numbers Removed) */}
+      <div className="w-full max-w-[95%] px-4 md:px-8 mb-6">
         <motion.div
           key={`header-${index}`}
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
         >
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-blue-950 tracking-tighter italic leading-none">
             PROJECT <span className="text-green-700" style={{ WebkitTextStroke: "1px rgba(255,255,255,0.3)" }}>REALITY</span>
           </h1>
         </motion.div>
-
-        {/* Dynamic Number Indicator */}
-        <div className="flex items-baseline gap-2 md:gap-4 font-black">
-          <span className="text-2xl md:text-5xl text-blue-600 italic">0{index + 1}</span>
-          <div className="h-4 md:h-8 w-[1px] bg-blue-600 rotate-12" />
-          <span className="text-sm md:text-xl text-blue-800 italic">0{videoProjects.length}</span>
-        </div>
       </div>
 
       {/* 2. MAIN VIEWPORT */}
-      <div className="relative w-full max-w-7xl px-4 md:px-8 flex flex-col lg:flex-row gap-6">
+      <div className="relative w-full max-w-[95%] px-4 md:px-8 flex flex-col lg:flex-row gap-6">
         
-        {/* LEFT SIDE: Metrics Panel (Visible on Desktop, hidden or reflowed on mobile) */}
-        <div className="order-2 lg:order-1 flex flex-row lg:flex-col gap-3 md:gap-4 w-full lg:w-64 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0">
+        {/* LEFT SIDE: Metrics Panel */}
+        <div className="order-2 lg:order-1 flex flex-row lg:flex-col gap-3 md:gap-4 w-full lg:w-72 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0">
           {current.metrics.map((metric, i) => (
             <motion.div
               key={`${index}-${i}`}
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + i * 0.1 }}
-              className="flex-shrink-0 p-3 md:p-4 rounded-xl md:rounded-2xl bg-white/40 border border-white/20 backdrop-blur-md flex items-center gap-3"
+              className="flex-shrink-0 p-4 md:p-5 rounded-xl md:rounded-2xl bg-white/40 border border-white/20 backdrop-blur-md flex items-center gap-3"
             >
-              <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: current.color }} />
-              <span className="text-[12px] md:text-[15px] font-mono text-black uppercase tracking-tighter whitespace-nowrap">{metric}</span>
+              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: current.color }} />
+              <span className="text-[12px] md:text-[16px] font-mono text-black uppercase tracking-tighter whitespace-nowrap font-bold">{metric}</span>
             </motion.div>
           ))}
           
-          <div className="hidden lg:flex mt-auto p-4 rounded-2xl border border-dashed border-white/20 flex-col gap-2">
-            <div className="flex justify-between items-center opacity-40">
-              <BarChart3 size={14} className="text-green-900" />
-              <span className="text-[9px] text-blue-900 font-mono">LIVE_STREAM</span>
+          {/* Animated System Box */}
+          <div className="hidden lg:flex mt-auto p-6 rounded-3xl border border-dashed border-white/40 flex-col gap-4 bg-white/5">
+            <div className="flex justify-between items-center opacity-60">
+              <BarChart3 size={18} className="text-green-900" />
+              <span className="text-[10px] text-blue-900 font-mono font-bold">SYSTEM_DATA</span>
             </div>
-            <div className="flex gap-1">
-              {[...Array(12)].map((_, i) => (
+            <div className="flex gap-1.5 items-end h-12">
+              {[...Array(15)].map((_, i) => (
                 <motion.div 
                   key={i}
-                  animate={{ height: [5, 13, 5] }}
+                  animate={{ height: [10, 40, 15] }}
                   transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.1 }}
-                  className="w-1 bg-green-900 rounded-full"
+                  className="w-1.5 bg-green-700/50 rounded-full"
                 />
               ))}
             </div>
           </div>
         </div>
 
-        {/* CENTER: The Video Window */}
-        <div className="order-1 lg:order-2 relative flex-grow aspect-square md:aspect-video lg:aspect-[16/8] rounded-[2rem] md:rounded-[3.5rem] overflow-hidden group shadow-2xl">
+        {/* CENTER: LARGE Video Window */}
+        <div className="order-1 lg:order-2 relative flex-grow min-h-[450px] lg:h-[78vh] rounded-[2.5rem] md:rounded-[4rem] overflow-hidden group shadow-[0_50px_100px_-20px_rgba(0,0,0,0.6)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={index}
@@ -112,8 +106,9 @@ export default function ProfessionalStepSlider() {
               transition={{ duration: 1.2, ease: [0.4, 0, 0.2, 1] }}
               className="relative w-full h-full"
             >
+              {/* Glow Effect */}
               <div 
-                className="absolute inset-0 opacity-20 blur-[100px] transition-colors duration-1000"
+                className="absolute inset-0 opacity-30 blur-[120px] transition-colors duration-1000"
                 style={{ backgroundColor: current.color }}
               />
 
@@ -126,39 +121,40 @@ export default function ProfessionalStepSlider() {
                 className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[10s] ease-linear"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-tr from-black/90 via-black/20 to-transparent" />
+              {/* Dark Overlay for Text Readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
               
-              {/* Corner Brackets - Hidden on small mobile */}
-              <div className="absolute top-6 left-6 md:top-10 md:left-10 w-12 h-12 md:w-20 md:h-20 border-t-2 border-l-2 border-white/20 rounded-tl-2xl md:rounded-tl-3xl pointer-events-none" />
-              <div className="absolute bottom-6 right-6 md:bottom-10 md:right-10 w-12 h-12 md:w-20 md:h-20 border-b-2 border-r-2 border-white/20 rounded-br-2xl md:rounded-br-3xl pointer-events-none" />
+              {/* Decorative Corner Brackets */}
+              <div className="absolute top-10 left-10 w-24 h-24 border-t-2 border-l-2 border-white/30 rounded-tl-3xl pointer-events-none" />
+              <div className="absolute bottom-10 right-10 w-24 h-24 border-b-2 border-r-2 border-white/30 rounded-br-3xl pointer-events-none" />
 
-              {/* Text Centerpieces */}
-              <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12 lg:p-16">
+              {/* Video Text Content */}
+              <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-16 lg:p-20">
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 }}
                 >
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="px-2 py-1 md:px-3 md:py-1 rounded-full bg-white/10 border border-white/10 backdrop-blur-md">
-                      <span className="text-[8px] md:text-[10px] font-mono font-bold text-white uppercase tracking-widest">{current.category}</span>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="px-4 py-1 rounded-full bg-white/20 border border-white/20 backdrop-blur-xl">
+                      <span className="text-[10px] md:text-xs font-mono font-bold text-white uppercase tracking-[0.3em]">{current.category}</span>
                     </div>
                   </div>
-                  <h3 className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-4 md:mb-8 tracking-tighter uppercase leading-[0.9]">
+                  <h3 className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-6 md:mb-10 tracking-tighter uppercase leading-[0.85]">
                     {current.title.split(" ").map((word, i) => (
-                      <span key={i} className={i === 1 ? "block opacity-60 font-light italic" : "block"}>{word} </span>
+                      <span key={i} className={i === 1 ? "block opacity-50 font-light italic" : "block"}>{word} </span>
                     ))}
                   </h3>
                   
                   <motion.button
-                    whileHover={{ scale: 1.02, x: 5 }}
+                    whileHover={{ scale: 1.05, x: 10 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setSelectedVideo(current)}
-                    className="flex items-center gap-3 md:gap-6 bg-white py-3 px-6 md:py-4 md:px-10 rounded-full group/btn overflow-hidden relative"
+                    className="flex items-center gap-6 bg-white py-4 px-10 md:py-6 md:px-14 rounded-full group/btn overflow-hidden relative shadow-2xl"
                   >
-                    <span className="text-black text-xs md:text-base font-black tracking-tighter z-10">ANALYSIS_REPORT</span>
-                    <div className="bg-black p-1.5 md:p-2 rounded-full z-10 group-hover/btn:rotate-45 transition-transform duration-500">
-                      <ChevronRight size={16} className="text-white md:w-5 md:h-5" />
+                    <span className="text-black text-sm md:text-lg font-black tracking-tighter z-10">OPEN_EXPANDED_VIEW</span>
+                    <div className="bg-black p-2 rounded-full z-10 group-hover/btn:rotate-45 transition-transform duration-500">
+                      <ChevronRight size={20} className="text-white" />
                     </div>
                     <div className="absolute inset-0 bg-cyan-400 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500" />
                   </motion.button>
@@ -167,49 +163,39 @@ export default function ProfessionalStepSlider() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Progress Scrubber */}
-          <div className="absolute bottom-0 left-0 w-full h-1.5 md:h-2 bg-white/5 backdrop-blur-md">
+          {/* Progress Scrubber (Timeline) */}
+          <div className="absolute bottom-0 left-0 w-full h-2 md:h-3 bg-white/10 backdrop-blur-md">
             <motion.div 
               key={`progress-${index}`}
               initial={{ width: 0 }}
               animate={{ width: "100%" }}
               transition={{ duration: 6, ease: "linear" }}
-              className="h-full bg-gradient-to-r from-transparent via-white to-transparent opacity-50 shadow-[0_0_15px_white]"
+              className="h-full bg-white shadow-[0_0_20px_white]"
             />
           </div>
         </div>
       </div>
-
-      {/* 3. FULL SCREEN MODAL */}
+      
+      {/* Fullscreen Modal View */}
       <AnimatePresence>
         {selectedVideo && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-3xl p-4 md:p-8"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black p-0 md:p-4"
           >
-            {/* Modal Header */}
-            <div className="absolute top-4 left-4 md:top-10 md:left-10 flex items-center gap-4">
-              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 flex items-center justify-center text-white font-mono text-xs md:sm">
-                0{selectedVideo.id}
-              </div>
-              <span className="text-white/60 font-mono tracking-widest text-[10px] md:text-xs uppercase hidden sm:block">
-                {selectedVideo.title}
-              </span>
-            </div>
-            
             <button 
               onClick={() => setSelectedVideo(null)}
-              className="absolute top-4 right-4 md:top-10 md:right-10 p-3 md:p-5 rounded-full bg-white text-black hover:scale-110 transition-transform z-[110]"
+              className="absolute top-6 right-6 p-4 rounded-full bg-white text-black hover:scale-110 transition-transform z-[110] shadow-xl"
             >
-              <X size={20} className="md:w-6 md:h-6" strokeWidth={3} />
+              <X size={24} strokeWidth={3} />
             </button>
             
             <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="w-full max-w-6xl aspect-video rounded-2xl md:rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl"
+              className="w-full h-full md:rounded-[2rem] overflow-hidden"
             >
               <video src={`/${selectedVideo.name}`} controls autoPlay className="w-full h-full object-cover" />
             </motion.div>
