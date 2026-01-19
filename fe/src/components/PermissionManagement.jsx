@@ -61,7 +61,7 @@ const PermissionManagement = () => {
     
     try {
       await permissionStore.updatePermissionProj(dialog.permissionId, { permissionStatus: finalStatus });
-      await updatePermission(targetUser.userId, finalStatus);
+      // await updatePermission(targetUser.userId, finalStatus);
       await loadData(); // Manual refresh after action
       setDialog(prev => ({ ...prev, isOpen: false }));
     } catch (err) { console.error(err); }
