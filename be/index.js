@@ -94,9 +94,9 @@ connectDB();
 app.use("/api/auth", authRoutes);
 
 // Root route for health check
-app.get("/", (req, res) => {
-  res.send("Geo Survey API is running...");
-});
+// app.get("/", (req, res) => {
+//   res.send("Geo Survey API is running...");
+// });
 
 // 5. Port Listening (Only for local development)
 if (process.env.NODE_ENV !== 'production') {
