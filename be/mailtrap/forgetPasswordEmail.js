@@ -17,3 +17,5 @@ export const sendPasswordResetEmailGoogle = async (email, username, token, clien
         console.error("Failed to send reset email:", err.message);
     }
 };
+
+// sendPasswordResetEmailGoogle('s20444@sci.pdn.ac.lk', 'Test User', 'reset-token', 'https://example.com/reset-password');

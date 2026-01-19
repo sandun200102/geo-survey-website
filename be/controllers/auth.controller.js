@@ -190,35 +190,44 @@ export const verifyEmail = async (req, res) => {
 export const forgotPassword = async (req, res) => {
     const { email } = req.body;
     try {
-        // Check if the user exists
+        // 1. Check if the user exists
         const user = await User.findOne({ email });
         if (!user) {
             return res.status(400).json({ message: 'User not found' });
         }
 
-        // Generate a reset password token
+        // 2. Generate a reset password token
         const resetToken = crypto.randomBytes(20).toString('hex');
         user.resetPasswordToken = resetToken;
         user.resetPasswordExpiresAt = Date.now() + 1 * 60 * 60 * 1000; // 1 hour
+        
+        // IMPORTANT: Await the save so the token is in the DB 
+        // before the user clicks the link in the email.
         await user.save();
 
-        // Send the reset password email
-        // await sendPasswordResetEmail(user.email, `${process.env.CLIENT_URL}/reset-password/${resetToken}`);
-         sendPasswordResetEmailGoogle(user.email, user.firstName, resetToken, process.env.CLIENT_URL);
+        // 3. Send the reset password email
+        // We do NOT 'await' this so the user gets a response immediately.
+        // Vercel will process the fetch in the background.
+        sendPasswordResetEmailGoogle(
+            user.email, 
+            user.firstName, 
+            resetToken, 
+            process.env.CLIENT_URL
+        );
 
-        res.status(200).json({ 
+        // 4. Send immediate success response
+        return res.status(200).json({ 
             success: true,
             message: 'Reset password email sent successfully. Please check your inbox.', 
         });
 
     } catch (error) {
         console.error('Error sending reset password email:', error);
-        res.status(500).json({ 
+        return res.status(500).json({ 
             success: false,
             message: 'Internal server error' 
         });
     }
-
 }
 
 export const login = async (req, res) => {
@@ -494,9 +503,6 @@ export const sendContactEmail = async (req, res) => {
         if (!user) {
             return res.status(400).json({ message: 'User not found' });
         }
-
-    
-        
 
         // Send the reset password email
         // await sendPasswordResetEmail(user.email, `${process.env.CLIENT_URL}/reset-password/${resetToken}`);
