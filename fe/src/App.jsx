@@ -303,7 +303,12 @@ function App() {
 				{/* catch all routes */}
 				<Route path='*' element={<Navigate to='/' replace />} />
 			</Routes>
-			<Toaster />
+			<Toaster 
+        position="top-center" // or top-right, etc.
+        containerStyle={{
+          top: 20, // This sets the 20px distance from the top
+        }}
+      />
 			
 		</div>
 	);
