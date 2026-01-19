@@ -6,6 +6,7 @@ import GetOneImage from '../components/GetOneImage.jsx';
 import { useAuthStore } from '../store/authStore.jsx';
 import toast, { Toaster } from "react-hot-toast"; // Added Toaster import
 import useBookingStore from '../store/bookingStore';
+import BackToTop from '../components/BackToTop.jsx';
 
 function Equipments() {
   const { createBooking } = useBookingStore();
@@ -271,6 +272,7 @@ function Equipments() {
           </div>
         </div>
       )}
+      <BackToTop />
     </div>
   );
 }

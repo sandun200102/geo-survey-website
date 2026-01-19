@@ -9,6 +9,7 @@ import SideAdSlider from '../components/SideAdSlider';
 import BackgroundLogo from '../components/BackgroundLogo';
 import CompactServiceList from '../components/CompactServiceList';
 import MobileAdSlider from '../components/MobileAdSlider';
+import BackToTop from '../components/BackToTop';
 
 export default function GeologicalSurveyHomePage() {
   const [isMobile, setIsMobile] = useState(false);
@@ -125,9 +126,11 @@ export default function GeologicalSurveyHomePage() {
           <p className="text-lg text-slate-600 mb-10">
             Join geological teams worldwide who trust GeoSurvey Pro for their field operations.
           </p>
-          <button className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition-all transform hover:-translate-y-1">
-            Schedule a Private Demo
-          </button>
+          <Link to="/contact">
+            <button className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition-all transform hover:-translate-y-1">
+              Schedule a Private Demo
+            </button>
+          </Link>
         </div>
       </section>
 
@@ -190,6 +193,7 @@ export default function GeologicalSurveyHomePage() {
           </div>
         </div>
       </footer>
+      <BackToTop />
     </div>
   );
 }

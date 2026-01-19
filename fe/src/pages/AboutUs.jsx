@@ -1,7 +1,8 @@
 import React from 'react';
 import { Compass, HardHat, Mountain, Map, Microscope, Award } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import AccessibleProjects from '../components/AccessibleProjects';
+import NavBar from '../components/NavBar';
+import BackToTop from '../components/BackToTop';
 
 
 const AboutUs = () => {
@@ -34,7 +35,7 @@ const AboutUs = () => {
 
   return (
     <div className="bg-white min-h-screen">
-      <AccessibleProjects />
+      <NavBar />
       {/* Hero Section */}
       <section className="relative py-20 bg-slate-900 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -128,6 +129,7 @@ const AboutUs = () => {
           </div>
         </div>
       </section>
+      <BackToTop />
     </div>
   );
 };
