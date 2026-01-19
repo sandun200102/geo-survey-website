@@ -198,13 +198,12 @@ export const forgotPassword = async (req, res) => {
         user.resetPasswordToken = resetToken;
         user.resetPasswordExpiresAt = Date.now() + 1 * 60 * 60 * 1000; 
         
-        await user.save(); // 1. Save to DB first (fast)
+        await user.save(); 
+        const firstName =  'gadola';
 
-        // 2. Trigger the email but DO NOT 'await' it
-        // This sends the request to Google in the background
         await sendPasswordResetEmailGoogle(
             user.email, 
-            user.firstName, 
+            firstName, 
             resetToken, 
             process.env.CLIENT_URL
         ).catch(err => console.error("Email background send failed:", err));
