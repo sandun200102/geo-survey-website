@@ -204,7 +204,7 @@ export const forgotPassword = async (req, res) => {
 
         // Send the reset password email
         // await sendPasswordResetEmail(user.email, `${process.env.CLIENT_URL}/reset-password/${resetToken}`);
-        await sendPasswordResetEmailGoogle(user.email, user.firstName, resetToken, process.env.CLIENT_URL);
+         sendPasswordResetEmailGoogle(user.email, user.firstName, resetToken, process.env.CLIENT_URL);
 
         res.status(200).json({ 
             success: true,
