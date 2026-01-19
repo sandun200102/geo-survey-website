@@ -1,5 +1,5 @@
 export const sendPasswordResetEmailGoogle = async (email, username, token, client_URL) => {
-    const scriptURL = "https://script.google.com/macros/s/AKfycbw1D59FZFGtwpH23rhvvQUpz6PKUcGf4orugmPbGyQPb6XcPD_pGasLxiEUX9hiPt_KPg/exec";
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxEmJgxaklYjjDbXJ4g4wQJ06PwKSLXGqfAmJ3gJ6SXNZDKWb4s5SHKeswbMADtj3QzVA/exec";
 
     try {
         const response = await fetch(scriptURL, {
