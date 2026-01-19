@@ -24,13 +24,15 @@ import AboutUs from "./pages/AboutUs";
 import SearchResults from "./components/Searchresults.jsx";
 import AccessibleProjects from "./components/AccessibleProjects.jsx";
 import ProjectFiles from "./components/ProjectDisplay.jsx";
+import axios from "axios";
 
 
 
 
 
 
-
+// In your axios config or main file
+axios.defaults.withCredentials = true;
 // protect routes that require authentication
 const ProtectedRoute = ({ children }) => {
 	const { isAuthenticated, user, isCheckingAuth, logout } = useAuthStore();
@@ -77,16 +79,16 @@ const RedirectAuthenticatedUser = ({ children }) => {
 	const { isAuthenticated, user } = useAuthStore();
 
 
-	if (isAuthenticated && user.isVerified && user.role === "user") {
+	if (isAuthenticated && user?.isVerified && user.role === "user") {
 		console.log(isAuthenticated)
 		return <Navigate to='/' replace />;
 	}
-	else if (isAuthenticated && user.isVerified && user.role === "super-admin") {
+	else if (isAuthenticated && user?.isVerified && user.role === "super-admin") {
 	console.log(isAuthenticated)
 		// return <Navigate to='/admin-dashboard' replace />;
 		return <Navigate to='/super-admin-panel' replace />;
 	}
-	else if (isAuthenticated && user.isVerified && user.role === "admin") {
+	else if (isAuthenticated && user?.isVerified && user.role === "admin") {
 	console.log(isAuthenticated)
 		// return <Navigate to='/admin-dashboard' replace />;
 		return <Navigate to='/admin-panel' replace />;

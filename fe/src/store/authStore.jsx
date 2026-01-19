@@ -84,30 +84,39 @@ export const useAuthStore = create((set, get) => ({
 		}
 	},
 
-	// checkAuth: async () => {
-	// 	set({ isCheckingAuth: true, error: null });
-	// 	try {
-	// 		const response = await axios.get(`${API_URL}/check-auth`);
-	// 		set({ user: response.data.user, isAuthenticated: true, isCheckingAuth: false });
-	// 	} catch (error) {
-	// 		set({ error: null, isCheckingAuth: false, isAuthenticated: false });
-	// 		console.error("Authentication check failed:", error);
-	// 	}
-	// },
-
 	checkAuth: async () => {
-    set({ isCheckingAuth: true, error: null });
-    try {
-        const response = await axios.get(`${API_URL}/check-auth`, {
-            withCredentials: true // Force it here
-        });
-        set({ user: response.data.user, isAuthenticated: true, isCheckingAuth: false });
-    } catch (error) {
-        set({ error: null, isCheckingAuth: false, isAuthenticated: false });
-		console.error("Authentication check failed:", error);
-	// 	}
-    }
-},
+		set({ isCheckingAuth: true, error: null });
+		try {
+			const response = await axios.get(`${API_URL}/check-auth`);
+			set({ user: response.data.user, isAuthenticated: true, isCheckingAuth: false });
+		} catch (error) {
+			set({ error: null, isCheckingAuth: false, isAuthenticated: false });
+			console.error("Authentication check failed:", error);
+		}
+	},
+
+// checkAuth: async () => {
+//     set({ isCheckingAuth: true, error: null });
+//     try {
+//         // Since you set axios.defaults.withCredentials = true above, 
+//         // you don't strictly need to add it here, but it doesn't hurt.
+//         const response = await axios.get(`${API_URL}/check-auth`);
+//         set({ 
+//             user: response.data.user, 
+//             isAuthenticated: true, 
+//             isCheckingAuth: false 
+//         });
+//     } catch (error) {
+//         set({ 
+//             user: null, // Clear user on failure
+//             error: null, 
+//             isCheckingAuth: false, 
+//             isAuthenticated: false 
+//         });
+//         // We don't throw error here to avoid breaking the app boot-up
+//         console.error("Authentication check failed:", error.message);
+//     }
+// },
 
 	forgotPassword: async (email) => {
 		set({ isLoading: true, error: null });
