@@ -65,7 +65,7 @@ export default function GeologicalNavbar() {
   const dashboardRoute = user?.role === 'admin' ? '/admin-panel' : user?.role === 'user' ? '/user-dashboard' : user?.role === 'super-admin' ? '/super-admin-panel' : '/';
 
   return (
-    <nav className="bg-gradient-to-br from-blue-300 via-blue-100 backdrop-blur-md shadow-lg w-full top-0 z-[40000] relative">
+    <nav className="bg-gradient-to-br from-blue-300 via-blue-100 backdrop-blur-md shadow-lg w-full top-0 z-[2000] relative">
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
         <div className="flex justify-between items-center h-16">
           

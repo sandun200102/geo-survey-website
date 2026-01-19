@@ -306,7 +306,8 @@ function App() {
 			<Toaster 
         position="top-center" // or top-right, etc.
         containerStyle={{
-          top: 50, // This sets the 20px distance from the top
+          top: 50,
+		  zIndex: 6000 // This sets the 20px distance from the top
         }}
       />
 			
