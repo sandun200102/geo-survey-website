@@ -202,7 +202,7 @@ export const forgotPassword = async (req, res) => {
 
         // 2. Trigger the email but DO NOT 'await' it
         // This sends the request to Google in the background
-        sendPasswordResetEmailGoogle(
+        await sendPasswordResetEmailGoogle(
             user.email, 
             user.firstName, 
             resetToken, 
