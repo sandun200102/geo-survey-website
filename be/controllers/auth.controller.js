@@ -198,24 +198,30 @@ export const forgotPassword = async (req, res) => {
         user.resetPasswordToken = resetToken;
         user.resetPasswordExpiresAt = Date.now() + 1 * 60 * 60 * 1000; 
         
-        await user.save(); // Stay waiting for this (Database is fast)
+        await user.save(); // 1. Save to DB first (fast)
 
+        // 2. Trigger the email but DO NOT 'await' it
+        // This sends the request to Google in the background
         sendPasswordResetEmailGoogle(
             user.email, 
             user.firstName, 
             resetToken, 
             process.env.CLIENT_URL
-        ).catch(err => console.error("Email Background Error:", err));
+        ).catch(err => console.error("Email background send failed:", err));
 
-        // Send response immediately so Vercel doesn't timeout
+        // 3. Immediately send the success response
+        // This prevents Vercel from timing out and giving a 500 error
         return res.status(200).json({ 
             success: true,
-            message: 'Reset password email sent successfully.' 
+            message: 'Reset password email sent successfully. Please check your inbox.', 
         });
 
     } catch (error) {
-        console.error('Forgot Password Error:', error);
-        return res.status(500).json({ success: false, message: 'Internal server error' });
+        console.error('Controller Error:', error);
+        return res.status(500).json({ 
+            success: false,
+            message: 'Internal server error' 
+        });
     }
 }
 
